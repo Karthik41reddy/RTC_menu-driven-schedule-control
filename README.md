@@ -462,17 +462,12 @@ This keeps the interrupt service routine short and simple.
 
 ## 🔄 Working Principle
 
-1. The LPC2148 initializes the required peripherals.
-2. The RTC maintains the current time and date.
-3. The LCD displays the current RTC information.
-4. The main loop reads the current RTC time.
-5. The schedule is checked continuously.
-6. The LED/device is turned ON or OFF according to the schedule.
-7. When the EINT0 switch is pressed, an interrupt is generated.
-8. The EINT0 ISR sets the `menu_request` flag.
-9. The main program detects the flag and opens the menu.
-10. The user configures the RTC or schedule using the keypad.
-11. After configuration, the system returns to normal operation.
+1. LPC2148 initializes the required peripherals, RTC, LCD and keypad.
+2. RTC maintains the current date and time, which is displayed on the LCD.
+3. The system continuously checks the schedule and controls the LED/device accordingly.
+4. When the EINT0 switch is pressed, an interrupt activates the menu.
+5. The user configures the RTC and schedule using the keypad.
+6. After configuration, the system resumes normal operation.
 
 ---
 
